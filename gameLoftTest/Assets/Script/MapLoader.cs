@@ -4,7 +4,6 @@ public class MapGenerator : MonoBehaviour
 {
     [SerializeField] private int width;
     [SerializeField] private int height;
-
     [SerializeField] private GameObject startPrefab;
     [SerializeField] private GameObject endPrefab;
     [SerializeField] private GameObject pathPrefab;
@@ -12,11 +11,11 @@ public class MapGenerator : MonoBehaviour
 
     private string[,] map =
     {
-        { "S","P","P","X","E" },
-        { "X","X","P","X","X" },
-        { "X","X","P","P","P" },
-        { "X","X","X","X","X" },
-        { "X","X","X","X","X" }
+        { "S","P","P","P","E" },
+        { "P","P","P","P","P" },
+        { "P","P","P","P","P" },
+        { "P","P","P","P","P" },
+        { "P","P","P","P","P" }
     };
 
     void Start()
@@ -35,18 +34,24 @@ public class MapGenerator : MonoBehaviour
                 switch (cell)
                 {
                     default:
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         break;
                     case "S":
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         gameObject = startPrefab;
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         break;
                     case "X":
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         gameObject = wallPrefab;
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         break;
                     case "E":
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         gameObject = endPrefab;
+                        Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
                         break;
                 }
-                Instantiate(gameObject, new Vector3(i, 0, -j), Quaternion.identity);
             }
         }
     }
