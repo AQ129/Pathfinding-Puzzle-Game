@@ -16,7 +16,12 @@ public class GridManager : MonoBehaviour
                 mapNodes[i, y] = new Node(new Vector2(i, -y), true);
             }
         }
-        if(Instance == null)
+        for (int i = 0; i < MapReader.Instance.levelData.decorations.Length; i++)
+        {
+            GetNode((int)MapReader.Instance.levelData.decorations[i].pos[0], (int)MapReader.Instance.levelData.decorations[i].pos[1]).setWalkable(false);
+        }
+
+        if (Instance == null)
         {
             Instance = this;
         }

@@ -14,18 +14,13 @@ public class Move : MonoBehaviour
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
-                foreach (Node node in GridManager.Instance.getMapNode())
-                {
-                    node.setGCost(0);
-                    node.setHCost(0);
-                    node.setParentNode(null);
-                }
-
-                foreach (Node node in GridManager.Instance.getMapNode())
-                {
-                    Debug.Log(node.getParent());
-                }
-
+                Debug.Log(hit);
+                //foreach (Node node in GridManager.Instance.getMapNode())
+                //{
+                //    node.setGCost(0);
+                //    node.setHCost(0);
+                //    node.setParentNode(null);
+                //}
                 if (coroutine != null)
                 {
                     StopCoroutine(coroutine);

@@ -7,7 +7,7 @@ public class LevelGenerator : MonoBehaviour
     void Awake()
     {
         // chạy python với tham số: width=15, height=10, difficulty="Easy"
-        RunPythonScript("Assets/Script/test.py", "5 5 Easy");
+        RunPythonScript("Assets/Script/test.py", "10 10 Easy");
     }
 
     void RunPythonScript(string scriptPath, string args = "")

@@ -152,12 +152,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51b0445f62bf74e41a017a87efaf5444, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 5
-  height: 5
   startPrefab: {fileID: 5471391558649993612, guid: 4c992dbe09f3f6548928ec44a214d8e3, type: 3}
   endPrefab: {fileID: 6697757007873224616, guid: 3e5b2f7529939ff4aad58e563c3373cb, type: 3}
   pathPrefab: {fileID: 1252100740521679156, guid: 1289477f6649a9945a75b7009f880899, type: 3}
   wallPrefab: {fileID: 4290864168797505804, guid: be3afd2ee2a3dba42a91e040656318e2, type: 3}
+  enemyPrefab: {fileID: 1599748749668795633, guid: 2e0d1733e59e4f34e8f2c228684eef6e, type: 3}
 --- !u!4 &135272913
 Transform:
   m_ObjectHideFlags: 0
@@ -406,8 +405,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0fa7f6fbaf4c3469fad9fb177d372f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 5
-  height: 5
 --- !u!114 &1447543463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -444,6 +441,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 093199625fdede646b1433148d1087c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  levelData:
+    difficulty: 
+    width: 0
+    height: 0
+    start: 
+    end: 
+    cells: []
+    decorations: []
+    enemies: []
 --- !u!1 &2036375445
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,8 +495,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 223cd630bf6592b48aa25bcc62017007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 5
-  height: 5
   _camera: {fileID: 963194227}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

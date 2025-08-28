@@ -13,18 +13,32 @@ public class MapReader : MonoBehaviour
         string path = Path.Combine(Application.streamingAssetsPath, "level.json");
         string json = File.ReadAllText(path);
         levelData = JsonUtility.FromJson<LevelData>(json);
-        Debug.Log("Difficulty: " + levelData.difficulty);
-        Debug.Log("Map size: " + levelData.width + "x" + levelData.height);
-        Debug.Log("Start: " + levelData.start[0] + "," + levelData.start[1]);
-        Debug.Log("Enemy count: " + levelData.enemies.Length);
+        //Debug.Log("Difficulty: " + levelData.difficulty);
+        //Debug.Log("Map size: " + levelData.width + "x" + levelData.height);
+        //Debug.Log("Start: " + levelData.start[0] + "," + levelData.start[1]);
+        //Debug.Log("cells count: " + levelData.cells.Length);
     }
 
     [System.Serializable]
     public class EnemyData
     {
         public int[] pos;
+        public int[] patrolPos;
         public int speed;
     }
+
+    [System.Serializable]
+    public class Cells
+    {
+        public int[] row;
+    }
+
+    [System.Serializable]
+    public class Decorations
+    {
+        public int[] pos;
+    }
+
     [System.Serializable]
     public class LevelData
     {
@@ -33,8 +47,8 @@ public class MapReader : MonoBehaviour
         public int height;
         public int[] start;
         public int[] end;
-        public List<List<int>> cells;
-        public List<List<int>> decorations;
+        public Cells[] cells;
+        public Decorations[] decorations;
         public EnemyData[] enemies;
     }
 
