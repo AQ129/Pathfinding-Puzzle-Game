@@ -4,26 +4,16 @@ using UnityEngine;
 
 public class GridManager : MonoBehaviour
 {
-    [SerializeField] private int width;
-    [SerializeField] private int height;
     private Node[,] mapNodes;
     public static GridManager Instance { get; private set; }
-    private string[,] map =
+    private void Start()
     {
-        { "S","P","P","P","E" },
-        { "P","P","P","P","P" },
-        { "P","P","P","P","P" },
-        { "P","P","P","P","P" },
-        { "P","P","P","P","P" }
-    };
-    private void Awake()
-    {
-        mapNodes = new Node[width, height];
-        for (int i = 0; i < width; i++)
+        mapNodes = new Node[MapReader.Instance.levelData.width, MapReader.Instance.levelData.height];
+        for (int i = 0; i < MapReader.Instance.levelData.width; i++)
         {
-            for (int y = 0; y < height; y++)
+            for (int y = 0; y < MapReader.Instance.levelData.height; y++)
             {
-                mapNodes[i, y] = new Node(new Vector2(i, -y), map[i, y] != "X");
+                mapNodes[i, y] = new Node(new Vector2(i, -y), true);
             }
         }
         if(Instance == null)
@@ -33,7 +23,7 @@ public class GridManager : MonoBehaviour
     }
     public Node GetNode(int i, int y)
     {
-        if (i < 0 || y < 0 || i >= width || y >= height)
+        if (i < 0 || y < 0 || i >= MapReader.Instance.levelData.width || y >= MapReader.Instance.levelData.height)
         {
             return null;
         }
