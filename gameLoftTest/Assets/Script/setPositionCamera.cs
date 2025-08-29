@@ -14,7 +14,7 @@ public class SetPositionCamera : MonoBehaviour
         float sizeBasedOnHeight = (MapReader.Instance.levelData.height * Mathf.Cos(angle) + MapReader.Instance.levelData.width * Mathf.Sin(angle)) / 2f;
         float sizeBasedOnWidth = MapReader.Instance.levelData.width / (2f * aspect);
         float boundBonues = MapReader.Instance.levelData.width / MapReader.Instance.levelData.height;
-        _camera.orthographicSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth)*0.95f;
+        _camera.orthographicSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth)*0.7f;
         //Debug.Log("width: " + sizeBasedOnWidth);
         //Debug.Log("height" + sizeBasedOnHeight);
 

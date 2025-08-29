@@ -53,6 +53,7 @@ public class EnemyPartrolling : MonoBehaviour
                         {
                             Destroy(tempWall);
                             MapLoader.wallDict.Remove(tempVector);
+                            GridManager.Instance.GetNode((int)tempVector.x, -(int)tempVector.z).setWalkable(true);
                         }
                         patrolPoints.Add(tempVector);
                         patrolPointsAll.Add(tempVector);
@@ -72,45 +73,48 @@ public class EnemyPartrolling : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (transform.position == patrolPoints[targetPoint])
+        if (PlayerManager.Instance.getPlayerHealth() > 0 && !enemyAnimator.getIsAttacking() && !PlayerManager.Instance.getIsEnd())
         {
-            lookAt.enabled = true;
-            isMoving = false;
-            enemyAnimator.setWalking(isMoving);
-            waitCounter += Time.deltaTime;
-            if(waitCounter >= waitTime)
+            if (transform.position == patrolPoints[targetPoint])
             {
-                waitCounter = 0;
-                if (goBack)
-                {
-                    decreaseT();
-                }
-                else
-                {
-                    increaseT();
-                }
-                lookAt.enabled = false;
-                isMoving = true;
+                lookAt.enabled = true;
+                isMoving = false;
                 enemyAnimator.setWalking(isMoving);
-            }
+                waitCounter += Time.deltaTime;
+                if (waitCounter >= waitTime)
+                {
+                    waitCounter = 0;
+                    if (goBack)
+                    {
+                        decreaseT();
+                    }
+                    else
+                    {
+                        increaseT();
+                    }
+                    lookAt.enabled = false;
+                    isMoving = true;
+                    enemyAnimator.setWalking(isMoving);
+                }
 
+            }
+            if (targetPoint == patrolPoints.Count - 1)
+            {
+                goBack = true;
+            }
+            else if (targetPoint == 0)
+            {
+                goBack = false;
+            }
+            Vector3 dir = (patrolPoints[targetPoint] - transform.position);
+            dir.y = 0;
+            if (dir.sqrMagnitude > 0.001f)// tính khoảng cách giữa start -> target
+            {
+                Quaternion lookRot = Quaternion.LookRotation(dir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, lookRot, 5 * Time.deltaTime);
+            }
+            transform.position = Vector3.MoveTowards(transform.position, patrolPoints[targetPoint], speed * Time.deltaTime);
         }
-        if (targetPoint == patrolPoints.Count - 1)
-        {
-            goBack = true;
-        }
-        else if(targetPoint == 0)
-        {
-            goBack = false;
-        }
-        Vector3 dir = (patrolPoints[targetPoint] - transform.position);
-        dir.y = 0;
-        if(dir.sqrMagnitude > 0.001f)// tính khoảng cách giữa start -> target
-        {
-            Quaternion lookRot = Quaternion.LookRotation(dir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, lookRot, 5 * Time.deltaTime);
-        }
-        transform.position = Vector3.MoveTowards(transform.position, patrolPoints[targetPoint], speed * Time.deltaTime);
     }
 
     void increaseT()

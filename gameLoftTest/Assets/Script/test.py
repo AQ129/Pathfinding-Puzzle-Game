@@ -14,11 +14,20 @@ def generate_level(width, height, difficulty="Easy"):
     # ----- Khởi tạo map -----
     grid = [[0 for _ in range(width)] for _ in range(height)]
 
-    # ----- Start / End ở mép -----
-    start = (0, random.randint(0, height - 1))
-    end   = (width - 1, random.randint(0, height - 1))
-    while end[1] == start[1]:
-        end = (width - 1, random.randint(0, height - 1))
+    # ----- Chọn Start/End theo trục dài hơn -----
+    # Nếu height > width: đi dọc (từ trên xuống dưới); ngược lại: đi ngang (từ trái sang phải)
+    if height > width:
+        start = (random.randint(0, width - 1), 0)
+        end   = (random.randint(0, width - 1), height - 1)
+        while end[0] == start[0]:
+            end = (random.randint(0, width - 1), height - 1)
+        primary_axis = 'y'
+    else:
+        start = (0, random.randint(0, height - 1))
+        end   = (width - 1, random.randint(0, height - 1))
+        while end[1] == start[1]:
+            end = (width - 1, random.randint(0, height - 1))
+        primary_axis = 'x'
 
     # ----- Nở đường (theo path_width) -----
     r = cfg["path_width"] // 2
@@ -29,10 +38,16 @@ def generate_level(width, height, difficulty="Easy"):
                 if 0 <= nx < width and 0 <= ny < height:
                     grid[ny][nx] = 1
 
-    # ----- Lên lịch cột để quẹo (đảm bảo đủ num_turns) -----
-    max_turn_cols = max(0, width - 2)
-    turns_need = min(cfg["num_turns"], max_turn_cols)
-    turn_columns = sorted(random.sample(range(1, width - 1), turns_need)) if turns_need > 0 else []
+    # ----- Lên lịch vị trí để quẹo (đảm bảo đủ num_turns) -----
+    # Chọn theo trục chính (primary)
+    if primary_axis == 'x':
+        max_turn_cols = max(0, width - 2)
+        turns_need = min(cfg["num_turns"], max_turn_cols)
+        turn_indices = sorted(random.sample(range(1, width - 1), turns_need)) if turns_need > 0 else []
+    else:
+        max_turn_rows = max(0, height - 2)
+        turns_need = min(cfg["num_turns"], max_turn_rows)
+        turn_indices = sorted(random.sample(range(1, height - 1), turns_need)) if turns_need > 0 else []
 
     # ----- Vẽ path chính -----
     path = []
@@ -41,27 +56,52 @@ def generate_level(width, height, difficulty="Easy"):
     dilate(x, y)
     path.append((x, y))
 
-    while x < width - 1:
-        x += 1
-        grid[y][x] = 1
-        dilate(x, y)
-        path.append((x, y))
-
-        if x in turn_columns:
-            step_y = 1 if end[1] > y else -1
-            if end[1] == y:  # nếu cùng hàng, quẹo ngẫu nhiên để vẫn tính là turn
-                step_y = random.choice([-1, 1]) if (0 < y < height - 1) else (1 if y == 0 else -1)
-            y = max(0, min(height - 1, y + step_y))
+    if primary_axis == 'x':
+        # Đi theo X → thỉnh thoảng rẽ theo Y
+        while x < width - 1:
+            x += 1
             grid[y][x] = 1
             dilate(x, y)
             path.append((x, y))
 
-    # Sau khi đến cột cuối, chỉnh y để chạm End
-    while y != end[1]:
-        y += 1 if end[1] > y else -1
-        grid[y][x] = 1
-        dilate(x, y)
-        path.append((x, y))
+            if x in turn_indices:
+                step_y = 1 if end[1] > y else -1
+                if end[1] == y:
+                    step_y = random.choice([-1, 1]) if (0 < y < height - 1) else (1 if y == 0 else -1)
+                y = max(0, min(height - 1, y + step_y))
+                grid[y][x] = 1
+                dilate(x, y)
+                path.append((x, y))
+
+        # Sau khi đến cột cuối, chỉnh y để chạm End
+        while y != end[1]:
+            y += 1 if end[1] > y else -1
+            grid[y][x] = 1
+            dilate(x, y)
+            path.append((x, y))
+    else:
+        # Đi theo Y → thỉnh thoảng rẽ theo X
+        while y < height - 1:
+            y += 1
+            grid[y][x] = 1
+            dilate(x, y)
+            path.append((x, y))
+
+            if y in turn_indices:
+                step_x = 1 if end[0] > x else -1
+                if end[0] == x:
+                    step_x = random.choice([-1, 1]) if (0 < x < width - 1) else (1 if x == 0 else -1)
+                x = max(0, min(width - 1, x + step_x))
+                grid[y][x] = 1
+                dilate(x, y)
+                path.append((x, y))
+
+        # Sau khi đến hàng cuối, chỉnh x để chạm End
+        while x != end[0]:
+            x += 1 if end[0] > x else -1
+            grid[y][x] = 1
+            dilate(x, y)
+            path.append((x, y))
 
     # ----- Enemy spawn (cho phép spawn trên 0 hoặc 1; nếu là 0 thì set thành 1 nhưng KHÔNG thêm vào path) -----
     patrol_positions = [(px, py) for (px, py) in path if (px, py) not in (start, end)]
@@ -124,7 +164,7 @@ def generate_level(width, height, difficulty="Easy"):
             break
     # Nếu không đủ chỗ, số enemy sinh ra có thể < desired (an toàn, không kẹt)
 
-    # ----- Decor = mọi ô 0, trừ Start/End (enemy spawn trên 0 đã bị set thành 1 nên KHÔNG còn là decor) -----
+    # ----- Decor = mọi ô 0, trừ Start/End (enemy spawn trên 0 đã bị set thành 1 nên không còn là decor) -----
     decorations = []
     for yy in range(height):
         for xx in range(width):

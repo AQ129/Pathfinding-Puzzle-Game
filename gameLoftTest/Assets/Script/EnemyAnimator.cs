@@ -7,6 +7,7 @@ public class EnemyAnimator : MonoBehaviour
     private Animator animator;
     private const string IS_WALKING = "IsWalking";
     private const string IS_ATTACKING = "IsAttacking";
+    private const string IS_ENDING = "IsEnding";
     private bool isAttacking = false;
     // Start is called before the first frame update
     void Start()
@@ -15,9 +16,12 @@ public class EnemyAnimator : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-
+        if (PlayerManager.Instance.getPlayerHealth() <=0 )
+        {
+            setEnding(true);
+        }
     }
 
     public void setWalking(bool isWalking)
@@ -33,5 +37,10 @@ public class EnemyAnimator : MonoBehaviour
     public bool getIsAttacking()
     {
         return isAttacking;
+    }
+
+    public void setEnding(bool isEnding)
+    {
+        animator.SetBool(IS_ENDING, isEnding);
     }
 }

@@ -28,7 +28,7 @@ public class Move : MonoBehaviour
         {
             lookAt.enabled = false;
         }
-        if (Input.GetMouseButtonDown(0) && !PlayerManager.Instance.getTriggerLocked())
+        if (Input.GetMouseButtonDown(0) && !PlayerManager.Instance.getTriggerLocked() && PlayerManager.Instance.getPlayerHealth()>0)
         {
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out RaycastHit hit,500f, pathMask))

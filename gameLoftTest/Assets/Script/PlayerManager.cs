@@ -15,7 +15,12 @@ public class PlayerManager : MonoBehaviour
     private StartAnimator startAnimator;
     private bool triggerLocked = false;
     private EnemyAnimator enemyAnimator;
-    //public event EventHandler OnTrigger;
+    private bool isEnd = false;
+    public class OnHealthChangedEventHandler : EventArgs
+    {
+        public int health;
+    }
+    public event EventHandler<OnHealthChangedEventHandler> OnHealthChanged;
     // Start is called before the first frame update
 
     public static PlayerManager Instance {  get; private set; }
@@ -66,6 +71,7 @@ public class PlayerManager : MonoBehaviour
             triggerLocked = true;
             startAnimator.setEnding(true);
             endAnimator.setEnding(true);
+            isEnd = true;
         }
     }
 
@@ -88,7 +94,7 @@ public class PlayerManager : MonoBehaviour
     {
         move.StopMoving();
         startAnimator.setDamaging(true, PlayerHealth);
-        yield return new WaitForSeconds(1.1f);
+        yield return new WaitForSeconds(1f);
         if (enemyAnimator != null) 
         {
             enemyAnimator.setAttacking(false);
@@ -96,9 +102,20 @@ public class PlayerManager : MonoBehaviour
         triggerLocked = false;
         startAnimator.setDamaging(false, PlayerHealth);
         PlayerHealth--;
+        OnHealthChanged?.Invoke(this, new OnHealthChangedEventHandler { health =  PlayerHealth });
         if (PlayerHealth > 0)
         {
             resetPosOfPlayer();
         }
+    }
+
+    public bool getIsEnd()
+    {
+        return isEnd;
+    }
+
+    public int getPlayerHealth()
+    {
+        return PlayerHealth;
     }
 }
