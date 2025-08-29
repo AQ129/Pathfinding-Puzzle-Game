@@ -1,21 +1,14 @@
+# Assets/Script/test.py
 import random
 import json
-import sys
+import os
+import argparse
 
-def generate_level(width, height, difficulty="Easy"):
-    # ----- Difficulty settings -----
-    settings = {
-        "Easy":   {"path_width": random.randint(2, 3), "num_enemies": 2, "enemy_speed": 1, "num_turns": 3},
-        "Medium": {"path_width": random.randint(1, 2), "num_enemies": 3, "enemy_speed": 2, "num_turns": 5},
-        "Hard":   {"path_width": 1,                   "num_enemies": 4, "enemy_speed": 3, "num_turns": 8},
-    }
-    cfg = settings[difficulty]
-
+def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turns, label):
     # ----- Khởi tạo map -----
     grid = [[0 for _ in range(width)] for _ in range(height)]
 
     # ----- Chọn Start/End theo trục dài hơn -----
-    # Nếu height > width: đi dọc (từ trên xuống dưới); ngược lại: đi ngang (từ trái sang phải)
     if height > width:
         start = (random.randint(0, width - 1), 0)
         end   = (random.randint(0, width - 1), height - 1)
@@ -30,7 +23,7 @@ def generate_level(width, height, difficulty="Easy"):
         primary_axis = 'x'
 
     # ----- Nở đường (theo path_width) -----
-    r = cfg["path_width"] // 2
+    r = max(0, path_width // 2)
     def dilate(xx, yy):
         for dy in range(-r, r + 1):
             for dx in range(-r, r + 1):
@@ -38,15 +31,14 @@ def generate_level(width, height, difficulty="Easy"):
                 if 0 <= nx < width and 0 <= ny < height:
                     grid[ny][nx] = 1
 
-    # ----- Lên lịch vị trí để quẹo (đảm bảo đủ num_turns) -----
-    # Chọn theo trục chính (primary)
+    # ----- Lên lịch vị trí để quẹo (đảm bảo bớt thẳng) -----
     if primary_axis == 'x':
         max_turn_cols = max(0, width - 2)
-        turns_need = min(cfg["num_turns"], max_turn_cols)
+        turns_need = min(num_turns, max_turn_cols)
         turn_indices = sorted(random.sample(range(1, width - 1), turns_need)) if turns_need > 0 else []
     else:
         max_turn_rows = max(0, height - 2)
-        turns_need = min(cfg["num_turns"], max_turn_rows)
+        turns_need = min(num_turns, max_turn_rows)
         turn_indices = sorted(random.sample(range(1, height - 1), turns_need)) if turns_need > 0 else []
 
     # ----- Vẽ path chính -----
@@ -57,7 +49,6 @@ def generate_level(width, height, difficulty="Easy"):
     path.append((x, y))
 
     if primary_axis == 'x':
-        # Đi theo X → thỉnh thoảng rẽ theo Y
         while x < width - 1:
             x += 1
             grid[y][x] = 1
@@ -73,14 +64,12 @@ def generate_level(width, height, difficulty="Easy"):
                 dilate(x, y)
                 path.append((x, y))
 
-        # Sau khi đến cột cuối, chỉnh y để chạm End
         while y != end[1]:
             y += 1 if end[1] > y else -1
             grid[y][x] = 1
             dilate(x, y)
             path.append((x, y))
     else:
-        # Đi theo Y → thỉnh thoảng rẽ theo X
         while y < height - 1:
             y += 1
             grid[y][x] = 1
@@ -96,14 +85,13 @@ def generate_level(width, height, difficulty="Easy"):
                 dilate(x, y)
                 path.append((x, y))
 
-        # Sau khi đến hàng cuối, chỉnh x để chạm End
         while x != end[0]:
             x += 1 if end[0] > x else -1
             grid[y][x] = 1
             dilate(x, y)
             path.append((x, y))
 
-    # ----- Enemy spawn (cho phép spawn trên 0 hoặc 1; nếu là 0 thì set thành 1 nhưng KHÔNG thêm vào path) -----
+    # ----- Enemy spawn -----
     patrol_positions = [(px, py) for (px, py) in path if (px, py) not in (start, end)]
 
     def neighbors8(cx, cy):
@@ -115,25 +103,21 @@ def generate_level(width, height, difficulty="Easy"):
                 if 0 <= nx < width and 0 <= ny < height:
                     yield nx, ny
 
-    # Liệt kê spawn candidate cho từng patrol:
-    # - Không phải Start/End
-    # - Khác chính patrol (pos != patrolPos)
-    # - Có thể là grid==0 hoặc grid==1
     spawn_candidates_by_patrol = {}
     for (px, py) in patrol_positions:
         cands = []
         for nx, ny in neighbors8(px, py):
             if (nx, ny) != start and (nx, ny) != end and (nx, ny) != (px, py):
-                cands.append((nx, ny))
+                cands.append((nx, ny))  # 0 hoặc 1 đều OK
         if cands:
             spawn_candidates_by_patrol[(px, py)] = cands
 
-    desired = cfg["num_enemies"]
+    desired = max(0, num_enemies)
     all_patrols = list(spawn_candidates_by_patrol.keys())
     random.shuffle(all_patrols)
 
-    used_spawns = set()   # để không trùng pos giữa các enemy
-    used_patrols = set()  # để không trùng patrolPos
+    used_spawns = set()
+    used_patrols = set()
     enemies = []
 
     for patrol in all_patrols:
@@ -141,40 +125,35 @@ def generate_level(width, height, difficulty="Easy"):
             break
         if patrol in used_patrols:
             continue
-
         cands = spawn_candidates_by_patrol[patrol]
         random.shuffle(cands)
-
         for pos in cands:
             if pos in used_spawns:
                 continue
-
             nx, ny = pos
-            # Nếu spawn trên ô 0, chuyển ô đó thành 1 để đánh dấu chiếm chỗ (KHÔNG thêm vào path)
+            # nếu spawn trên 0, đổi thành 1 (chiếm chỗ) nhưng KHÔNG thêm vào path
             if grid[ny][nx] == 0:
                 grid[ny][nx] = 1
-
             enemies.append({
-                "pos": [nx, ny],                      # có thể là 1 (nếu hồi nãy là 0 thì vừa set thành 1)
-                "patrolPos": [patrol[0], patrol[1]],  # path canh (1)
-                "speed": cfg["enemy_speed"]
+                "pos": [nx, ny],
+                "patrolPos": [patrol[0], patrol[1]],
+                "speed": enemy_speed
             })
             used_spawns.add(pos)
             used_patrols.add(patrol)
             break
-    # Nếu không đủ chỗ, số enemy sinh ra có thể < desired (an toàn, không kẹt)
 
-    # ----- Decor = mọi ô 0, trừ Start/End (enemy spawn trên 0 đã bị set thành 1 nên không còn là decor) -----
+    # ----- Decor = mọi ô còn lại là 0, trừ Start/End -----
     decorations = []
     for yy in range(height):
         for xx in range(width):
             if grid[yy][xx] == 0 and (xx, yy) != start and (xx, yy) != end:
                 decorations.append({"pos": [xx, yy]})
 
-    # ----- Xuất JSON -----
+    # ----- JSON -----
     cells = [{"row": row} for row in grid]
     level_data = {
-        "difficulty": difficulty,
+        "label": label,
         "width": width,
         "height": height,
         "start": list(start),
@@ -185,9 +164,36 @@ def generate_level(width, height, difficulty="Easy"):
     }
     return level_data
 
-# ----- CLI -----
-if __name__ == "__main__":
-    w, h, diff = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
-    level = generate_level(w, h, diff)
-    with open("Assets/StreamingAssets/level.json", "w") as f:
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--index",       type=int, required=True, help="Output index: level_{index}.json")
+    parser.add_argument("--width",       type=int, required=True)
+    parser.add_argument("--height",      type=int, required=True)
+    parser.add_argument("--path_width",  type=int, required=True)
+    parser.add_argument("--num_enemies", type=int, required=True)
+    parser.add_argument("--enemy_speed", type=int, required=True)
+    parser.add_argument("--num_turns",   type=int, required=True)
+    parser.add_argument("--out_dir",     type=str, default="Assets/StreamingAssets")
+    parser.add_argument("--label",       type=str, default="Level")
+
+    args = parser.parse_args()
+
+    os.makedirs(args.out_dir, exist_ok=True)
+
+    level = generate_level(
+        width=args.width,
+        height=args.height,
+        path_width=args.path_width,
+        num_enemies=args.num_enemies,
+        enemy_speed=args.enemy_speed,
+        num_turns=args.num_turns,
+        label=args.label
+    )
+
+    out_path = os.path.join(args.out_dir, f"level_{args.index}.json")
+    with open(out_path, "w") as f:
         json.dump(level, f, indent=2)
+
+if __name__ == "__main__":
+    main()

@@ -10,7 +10,7 @@ public class MapReader : MonoBehaviour
     void Awake()
     {
         if (Instance == null) Instance = this;
-        string path = Path.Combine(Application.streamingAssetsPath, "level.json");
+        string path = Path.Combine(Application.streamingAssetsPath, "level_3.json");
         string json = File.ReadAllText(path);
         levelData = JsonUtility.FromJson<LevelData>(json);
 
