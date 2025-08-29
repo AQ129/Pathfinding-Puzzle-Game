@@ -13,10 +13,7 @@ public class MapReader : MonoBehaviour
         string path = Path.Combine(Application.streamingAssetsPath, "level.json");
         string json = File.ReadAllText(path);
         levelData = JsonUtility.FromJson<LevelData>(json);
-        //Debug.Log("Difficulty: " + levelData.difficulty);
-        //Debug.Log("Map size: " + levelData.width + "x" + levelData.height);
-        //Debug.Log("Start: " + levelData.start[0] + "," + levelData.start[1]);
-        //Debug.Log("cells count: " + levelData.cells.Length);
+
     }
 
     [System.Serializable]

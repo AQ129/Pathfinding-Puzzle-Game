@@ -132,7 +132,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 135272913}
-  - component: {fileID: 135272912}
+  - component: {fileID: 135272914}
   m_Layer: 0
   m_Name: MapLoader
   m_TagString: Untagged
@@ -140,23 +140,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &135272912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 135272911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51b0445f62bf74e41a017a87efaf5444, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  startPrefab: {fileID: 5471391558649993612, guid: 4c992dbe09f3f6548928ec44a214d8e3, type: 3}
-  endPrefab: {fileID: 6697757007873224616, guid: 3e5b2f7529939ff4aad58e563c3373cb, type: 3}
-  pathPrefab: {fileID: 1252100740521679156, guid: 1289477f6649a9945a75b7009f880899, type: 3}
-  wallPrefab: {fileID: 4290864168797505804, guid: be3afd2ee2a3dba42a91e040656318e2, type: 3}
-  enemyPrefab: {fileID: 1599748749668795633, guid: 2e0d1733e59e4f34e8f2c228684eef6e, type: 3}
 --- !u!4 &135272913
 Transform:
   m_ObjectHideFlags: 0
@@ -172,6 +155,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &135272914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135272911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0ec5321cafcfc94d844912c5de42109, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startPrefab: {fileID: 5471391558649993612, guid: 4c992dbe09f3f6548928ec44a214d8e3, type: 3}
+  endPrefab: {fileID: 6697757007873224616, guid: 3e5b2f7529939ff4aad58e563c3373cb, type: 3}
+  pathPrefab: {fileID: 1252100740521679156, guid: 1289477f6649a9945a75b7009f880899, type: 3}
+  wallPrefab: {fileID: 4290864168797505804, guid: be3afd2ee2a3dba42a91e040656318e2, type: 3}
+  enemyPrefab: {fileID: 1599748749668795633, guid: 2e0d1733e59e4f34e8f2c228684eef6e, type: 3}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -371,6 +371,7 @@ GameObject:
   - component: {fileID: 1447543463}
   - component: {fileID: 1447543464}
   - component: {fileID: 1447543465}
+  - component: {fileID: 1447543466}
   m_Layer: 0
   m_Name: System
   m_TagString: Untagged
@@ -450,6 +451,18 @@ MonoBehaviour:
     cells: []
     decorations: []
     enemies: []
+--- !u!114 &1447543466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447543460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59fb6218d55c9714bbbd500388748976, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2036375445
 GameObject:
   m_ObjectHideFlags: 0
@@ -462,7 +475,7 @@ GameObject:
   - component: {fileID: 2036375447}
   m_Layer: 0
   m_Name: CameraPivot
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

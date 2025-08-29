@@ -2,12 +2,12 @@
 using System.Diagnostics;
 using System.IO;
 
-public class LevelGenerator : MonoBehaviour
+public class RunPyhton : MonoBehaviour
 {
     void Awake()
     {
         // chạy python với tham số: width=15, height=10, difficulty="Easy"
-        RunPythonScript("Assets/Script/test.py", "10 10 Easy");
+        RunPythonScript("Assets/Script/test.py", "10 10 Hard");
     }
 
     void RunPythonScript(string scriptPath, string args = "")

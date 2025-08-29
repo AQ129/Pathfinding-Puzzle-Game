@@ -1,16 +1,16 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class MapGenerator : MonoBehaviour
+public class MapLoader : MonoBehaviour
 {
     [SerializeField] private GameObject startPrefab;
     [SerializeField] private GameObject endPrefab;
     [SerializeField] private GameObject pathPrefab;
     [SerializeField] private GameObject wallPrefab;
     [SerializeField] private GameObject enemyPrefab;
+    public static Dictionary<Vector3, GameObject> wallDict = new Dictionary<Vector3, GameObject>();
 
-
-    void Start()
+    void Awake()
     {
         GenerateMap();
     }
@@ -29,7 +29,9 @@ public class MapGenerator : MonoBehaviour
         Instantiate(endPrefab, new Vector3(MapReader.Instance.levelData.end[0], 0, -MapReader.Instance.levelData.end[1]), Quaternion.identity);
         for(int i = 0; i < MapReader.Instance.levelData.decorations.Length; i++)
         {
-            Instantiate(wallPrefab, new Vector3(MapReader.Instance.levelData.decorations[i].pos[0], 0, -MapReader.Instance.levelData.decorations[i].pos[1]), Quaternion.identity);
+            Vector3 tempVector = new Vector3(MapReader.Instance.levelData.decorations[i].pos[0], 0, -MapReader.Instance.levelData.decorations[i].pos[1]);
+            GameObject wall =  Instantiate(wallPrefab, tempVector, Quaternion.identity);
+            wallDict[tempVector] = wall;
         }
         for(int i = 0; i < MapReader.Instance.levelData.enemies.Length; i++)
         {

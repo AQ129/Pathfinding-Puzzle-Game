@@ -40,7 +40,7 @@ public class PathFinding : MonoBehaviour
             }
             foreach(Node neighbor in GetNeighbors(currentNode)) 
             {
-                if(!neighbor.isWalkable() || closeSet.Contains(neighbor))
+                if((!neighbor.isWalkable() && neighbor != endNode) || closeSet.Contains(neighbor))
                 {
                     continue;
                 }
