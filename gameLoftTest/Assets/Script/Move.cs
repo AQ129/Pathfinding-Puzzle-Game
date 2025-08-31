@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -11,11 +12,13 @@ public class Move : MonoBehaviour
     private StartAnimator startAnimator;
     private Coroutine coroutine;
     private bool isMoving = false;
+    private Vector2 tempVecToCheck;
 
     public void Start()
     {
         lookAt = GetComponent<LookAt>();
         startAnimator = GetComponent<StartAnimator>();
+        tempVecToCheck = new Vector2(MapReader.Instance.levelData.start[0], -MapReader.Instance.levelData.start[1]);
     }
 
     public void Update()
@@ -28,20 +31,21 @@ public class Move : MonoBehaviour
         {
             lookAt.enabled = false;
         }
-        if (Input.GetMouseButtonDown(0) && !PlayerManager.Instance.getTriggerLocked() && PlayerManager.Instance.getPlayerHealth()>0)
+        if (Input.GetMouseButtonDown(0) && !PlayerManager.Instance.getTriggerLocked() && MyGameManager.Instance.isGamePlaying())
         {
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out RaycastHit hit,500f, pathMask))
             {
-                if (coroutine != null)
+                if (Mathf.Sqrt((float)Math.Pow((hit.transform.position.x - tempVecToCheck.x), 2)
+                    + (float)Math.Pow((hit.transform.position.z - tempVecToCheck.y), 2))>0.1f)
                 {
-                    StopCoroutine(coroutine);
+                    if (coroutine != null)
+                    {
+                        StopCoroutine(coroutine);
+                    }
+                    tempVecToCheck = new Vector2(hit.transform.position.x, hit.transform.position.z);
+                    MoveTo(tempVecToCheck);
                 }
-                MoveTo(new Vector2(hit.transform.position.x, hit.transform.position.z));
-            }
-            else
-            {
-                Debug.Log("no hit");
             }
         }
     }
@@ -88,6 +92,12 @@ public class Move : MonoBehaviour
        isMoving = false;
        startAnimator.setWalking(isMoving);
        StopCoroutine(coroutine);
+        coroutine = null;
+    }
+
+    public void ResetTempVecToCheck()
+    {
+        tempVecToCheck = new Vector2(MapReader.Instance.levelData.start[0], -MapReader.Instance.levelData.start[1]);
     }
 
 }

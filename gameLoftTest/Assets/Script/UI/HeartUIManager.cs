@@ -14,7 +14,7 @@ public class HeartUIManager : MonoBehaviour
         {
             brokenHeart[i].enabled = false;
         }
-        PlayerManager.Instance.OnHealthChanged += HeartUI_OnHealthChanged; ;
+        PlayerManager.Instance.OnHealthChanged += HeartUI_OnHealthChanged; 
     }
 
     private void HeartUI_OnHealthChanged(object sender, PlayerManager.OnHealthChangedEventHandler e)

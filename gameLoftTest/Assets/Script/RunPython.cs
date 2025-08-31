@@ -5,37 +5,66 @@ using System.IO;
 
 public class RunPython : MonoBehaviour
 {
-    [SerializeField] string pythonExe = "python";                 // đường dẫn python (nếu cần, set full path)
-    [SerializeField] string scriptPath = "Assets/Script/test.py"; // script python ở trên
+    [SerializeField] string pythonExe = "python";                 
+    [SerializeField] string scriptPath = "Assets/Script/test.py";
 
     void Awake()
     {
-        // 0) Tutorial: nhỏ, path rộng, 0 enemy, ít turn
         CallGen(
-            index: 0, width: 8,  height: 8,
-            pathWidth: 4, numEnemies: 0, enemySpeed: 0, numTurns: 2,
-            label: "Tutorial"
-        );
+        index: 0, width: 8, height: 8,
+        pathWidth: 4, numEnemies: 0, enemySpeed: 0, numTurns: 2,
+        label: "Tutorial"
+    );
 
-        // 1) Easy: to hơn, path 3, enemy ít & chậm, turn 3
+        // 1–3) Easy
         CallGen(
             index: 1, width: 12, height: 10,
-            pathWidth: 3, numEnemies: 2, enemySpeed: 1, numTurns: 3,
-            label: "Easy"
+            pathWidth: 3, numEnemies: 1, enemySpeed: 1, numTurns: 3,
+            label: "Easy1"
+        );
+        CallGen(
+            index: 2, width: 13, height: 11,
+            pathWidth: 3, numEnemies: 2, enemySpeed: 1, numTurns: 4,
+            label: "Easy2"
+        );
+        CallGen(
+            index: 3, width: 14, height: 12,
+            pathWidth: 2, numEnemies: 2, enemySpeed: 1, numTurns: 4,
+            label: "Easy3"
         );
 
-        // 2) Medium: to hơn, path 2, enemy vừa, turn 5
+        // 4–6) Medium
         CallGen(
-            index: 2, width: 15, height: 12,
-            pathWidth: 2, numEnemies: 4, enemySpeed: 2, numTurns: 5,
-            label: "Medium"
+            index: 4, width: 15, height: 12,
+            pathWidth: 2, numEnemies: 3, enemySpeed: 2, numTurns: 5,
+            label: "Medium1"
+        );
+        CallGen(
+            index: 5, width: 16, height: 13,
+            pathWidth: 2, numEnemies: 3, enemySpeed: 2, numTurns: 6,
+            label: "Medium2"
+        );
+        CallGen(
+            index: 6, width: 17, height: 13,
+            pathWidth: 2, numEnemies: 4, enemySpeed: 2, numTurns: 6,
+            label: "Medium3"
         );
 
-        // 3) Hard: lớn, path 1, enemy nhiều & nhanh, turn 8
+        // 7–9) Hard
         CallGen(
-            index: 3, width: 18, height: 14,
-            pathWidth: 1, numEnemies: 6, enemySpeed: 3, numTurns: 8,
-            label: "Hard"
+            index: 7, width: 18, height: 14,
+            pathWidth: 1, numEnemies: 4, enemySpeed: 3, numTurns: 8,
+            label: "Hard1"
+        );
+        CallGen(
+            index: 8, width: 19, height: 15,
+            pathWidth: 1, numEnemies: 5, enemySpeed: 3, numTurns: 9,
+            label: "Hard2"
+        );
+        CallGen(
+            index: 9, width: 20, height: 16,
+            pathWidth: 1, numEnemies: 5, enemySpeed: 3, numTurns: 10,
+            label: "Hard3"
         );
     }
 

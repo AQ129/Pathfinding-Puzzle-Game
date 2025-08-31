@@ -8,6 +8,15 @@ public class GridManager : MonoBehaviour
     public static GridManager Instance { get; private set; }
     private void Start()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        createGrid();
+    }
+
+    public void createGrid()
+    {
         mapNodes = new Node[MapReader.Instance.levelData.width, MapReader.Instance.levelData.height];
         for (int i = 0; i < MapReader.Instance.levelData.width; i++)
         {
@@ -20,12 +29,8 @@ public class GridManager : MonoBehaviour
         {
             GetNode((int)MapReader.Instance.levelData.decorations[i].pos[0], (int)MapReader.Instance.levelData.decorations[i].pos[1]).setWalkable(false);
         }
-
-        if (Instance == null)
-        {
-            Instance = this;
-        }
     }
+
     public Node GetNode(int i, int y)
     {
         if (i < 0 || y < 0 || i >= MapReader.Instance.levelData.width || y >= MapReader.Instance.levelData.height)

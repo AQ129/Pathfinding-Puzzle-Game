@@ -49,10 +49,10 @@ public class EnemyPartrolling : MonoBehaviour
                     if (((int)nextX != MapReader.Instance.levelData.start[0] || -(int)nextZ != MapReader.Instance.levelData.start[1])
                     && ((int)nextX != MapReader.Instance.levelData.end[0] || -(int)nextZ != MapReader.Instance.levelData.end[1]))
                     {
-                        if (MapLoader.wallDict.TryGetValue(tempVector, out GameObject tempWall))
+                        if (MapLoader.Instance.wallDict.TryGetValue(tempVector, out GameObject tempWall))
                         {
                             Destroy(tempWall);
-                            MapLoader.wallDict.Remove(tempVector);
+                            MapLoader.Instance.wallDict.Remove(tempVector);
                             GridManager.Instance.GetNode((int)tempVector.x, -(int)tempVector.z).setWalkable(true);
                         }
                         patrolPoints.Add(tempVector);
@@ -73,7 +73,7 @@ public class EnemyPartrolling : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (PlayerManager.Instance.getPlayerHealth() > 0 && !enemyAnimator.getIsAttacking() && !PlayerManager.Instance.getIsEnd())
+        if (PlayerManager.Instance.getPlayerHealth() > 0 && !enemyAnimator.getIsAttacking() && MyGameManager.Instance.isGamePlaying())
         {
             if (transform.position == patrolPoints[targetPoint])
             {

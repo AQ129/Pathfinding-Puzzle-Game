@@ -15,6 +15,7 @@ public class PlayerManager : MonoBehaviour
     private StartAnimator startAnimator;
     private bool triggerLocked = false;
     private EnemyAnimator enemyAnimator;
+    private EndAnimator endAnimator;
     private bool isEnd = false;
     public class OnHealthChangedEventHandler : EventArgs
     {
@@ -55,8 +56,8 @@ public class PlayerManager : MonoBehaviour
         {
             triggerLocked = true;
             other.gameObject.SetActive(false);
-            takeDamaged();
             deleteWallInGrid(other.gameObject.transform.position);
+            takeDamaged();
         }
         if (other.gameObject.layer == indexOfEnemyLayer && triggerLocked != true) 
         {
@@ -67,10 +68,11 @@ public class PlayerManager : MonoBehaviour
         }
         if (other.gameObject.layer == indexOfEndLayer && triggerLocked != true)
         {
-            EndAnimator endAnimator = other.gameObject.GetComponent<EndAnimator>();
+            endAnimator = other.gameObject.GetComponent<EndAnimator>();
             triggerLocked = true;
             startAnimator.setEnding(true);
             endAnimator.setEnding(true);
+            MyGameManager.Instance.setWinning();
             isEnd = true;
         }
     }
@@ -83,6 +85,7 @@ public class PlayerManager : MonoBehaviour
     public void deleteWallInGrid(Vector3 wallPos)
     {
         GridManager.Instance.GetNode((int)wallPos.x, -(int)wallPos.z).setWalkable(true);
+        move.ResetTempVecToCheck();
     }
 
     public void takeDamaged()

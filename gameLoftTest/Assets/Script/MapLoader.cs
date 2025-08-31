@@ -8,15 +8,21 @@ public class MapLoader : MonoBehaviour
     [SerializeField] private GameObject pathPrefab;
     [SerializeField] private GameObject wallPrefab;
     [SerializeField] private GameObject enemyPrefab;
-    public static Dictionary<Vector3, GameObject> wallDict = new Dictionary<Vector3, GameObject>();
+    public Dictionary<Vector3, GameObject> wallDict = new Dictionary<Vector3, GameObject>();
+    public static MapLoader Instance { get; private set; }
 
     void Awake()
     {
-        GenerateMap();
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        GenerateMap(PlayerPrefs.GetInt("CurrentMap"));
     }
 
-    void GenerateMap()
+    public void GenerateMap(int indexMap)
     {
+        MapReader.Instance.readMap(indexMap);
         for (int i = 0; i < MapReader.Instance.levelData.width; i++)
         {
             for (int j = 0; j < MapReader.Instance.levelData.height; j++)
