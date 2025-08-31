@@ -10,6 +10,7 @@ public class CountDownToStartUI : MonoBehaviour
     void Start()
     {
         MyGameManager.Instance.OnStateChanged += MyGameManager_OnStateChanged;
+        gameObject.SetActive(false);
     }
 
     private void MyGameManager_OnStateChanged(object sender, System.EventArgs e)

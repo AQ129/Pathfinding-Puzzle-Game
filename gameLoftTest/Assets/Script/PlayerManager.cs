@@ -85,17 +85,19 @@ public class PlayerManager : MonoBehaviour
     public void deleteWallInGrid(Vector3 wallPos)
     {
         GridManager.Instance.GetNode((int)wallPos.x, -(int)wallPos.z).setWalkable(true);
-        move.ResetTempVecToCheck();
+        //move.ResetTempVecToCheck();
     }
 
     public void takeDamaged()
     {
         StartCoroutine(takeDamageCorutine());
+        move.ResetTempVecToCheck();
     }
 
     private IEnumerator takeDamageCorutine()
     {
         move.StopMoving();
+        AudioManager.instance.PlaySFX(AudioManager.instance.Collide);
         startAnimator.setDamaging(true, PlayerHealth);
         yield return new WaitForSeconds(1f);
         if (enemyAnimator != null) 

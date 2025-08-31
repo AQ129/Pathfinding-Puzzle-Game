@@ -5,10 +5,8 @@ import os
 import argparse
 
 def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turns, label):
-    # ----- Khởi tạo map -----
     grid = [[0 for _ in range(width)] for _ in range(height)]
 
-    # ----- Chọn Start/End theo trục dài hơn -----
     if height > width:
         start = (random.randint(0, width - 1), 0)
         end   = (random.randint(0, width - 1), height - 1)
@@ -22,7 +20,6 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
             end = (width - 1, random.randint(0, height - 1))
         primary_axis = 'x'
 
-    # ----- Nở đường (theo path_width) -----
     r = max(0, path_width // 2)
     def dilate(xx, yy):
         for dy in range(-r, r + 1):
@@ -31,7 +28,6 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
                 if 0 <= nx < width and 0 <= ny < height:
                     grid[ny][nx] = 1
 
-    # ----- Lên lịch vị trí để quẹo (đảm bảo bớt thẳng) -----
     if primary_axis == 'x':
         max_turn_cols = max(0, width - 2)
         turns_need = min(num_turns, max_turn_cols)
@@ -41,7 +37,6 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
         turns_need = min(num_turns, max_turn_rows)
         turn_indices = sorted(random.sample(range(1, height - 1), turns_need)) if turns_need > 0 else []
 
-    # ----- Vẽ path chính -----
     path = []
     x, y = start
     grid[y][x] = 1
@@ -91,7 +86,6 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
             dilate(x, y)
             path.append((x, y))
 
-    # ----- Enemy spawn -----
     patrol_positions = [(px, py) for (px, py) in path if (px, py) not in (start, end)]
 
     def neighbors8(cx, cy):
@@ -108,7 +102,7 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
         cands = []
         for nx, ny in neighbors8(px, py):
             if (nx, ny) != start and (nx, ny) != end and (nx, ny) != (px, py):
-                cands.append((nx, ny))  # 0 hoặc 1 đều OK
+                cands.append((nx, ny)) 
         if cands:
             spawn_candidates_by_patrol[(px, py)] = cands
 
@@ -131,7 +125,6 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
             if pos in used_spawns:
                 continue
             nx, ny = pos
-            # nếu spawn trên 0, đổi thành 1 (chiếm chỗ) nhưng KHÔNG thêm vào path
             if grid[ny][nx] == 0:
                 grid[ny][nx] = 1
             enemies.append({
@@ -143,14 +136,12 @@ def generate_level(width, height, path_width, num_enemies, enemy_speed, num_turn
             used_patrols.add(patrol)
             break
 
-    # ----- Decor = mọi ô còn lại là 0, trừ Start/End -----
     decorations = []
     for yy in range(height):
         for xx in range(width):
             if grid[yy][xx] == 0 and (xx, yy) != start and (xx, yy) != end:
                 decorations.append({"pos": [xx, yy]})
 
-    # ----- JSON -----
     cells = [{"row": row} for row in grid]
     level_data = {
         "label": label,

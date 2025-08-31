@@ -32,10 +32,12 @@ public class MyGameManager : MonoBehaviour
     {
         isEnding = false;
         state = State.WaitingToStart;
-        if (Instance == null)
+        if (Instance != null && Instance != this)
         {
-            Instance = this;
+            Destroy(gameObject);
+            return;
         }
+        Instance = this;
     }
 
     // Update is called once per frame
@@ -45,16 +47,27 @@ public class MyGameManager : MonoBehaviour
         switch(state)
         {
             case State.WaitingToStart:
-                if (Input.GetMouseButtonDown(0))
+                AudioManager.instance.MusicSource.Stop();
+                bool pointerDown = Input.GetMouseButtonDown(0)
+                           || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
+                if (pointerDown)
                 {
                     state = State.CountdownToStart;
                     OnStateChanged?.Invoke(this, EventArgs.Empty);
                 }
                 break;
             case State.CountdownToStart:
+                if(countToStart == 3f)
+                {
+                    AudioManager.instance.MusicSource.clip = AudioManager.instance.CountDown;
+                    AudioManager.instance.MusicSource.Play();
+                }
                 countToStart -= Time.deltaTime;
                 if(countToStart <= 0)
                 {
+                    AudioManager.instance.MusicSource.Stop();
+                    AudioManager.instance.MusicSource.clip = AudioManager.instance.PlayBackGround;
+                    AudioManager.instance.MusicSource.Play();
                     playTime = playTimeMax;
                     state = State.GamePlaying;
                     OnStateChanged?.Invoke(this, EventArgs.Empty);
@@ -63,6 +76,7 @@ public class MyGameManager : MonoBehaviour
             case State.GamePlaying:
                 if (playTime <= 0 || PlayerManager.Instance.getPlayerHealth() <= 0)
                 {
+    
                     timeEnd += Time.deltaTime;
                     if (timeEnd >= timeEndMax)
                     {
@@ -151,10 +165,12 @@ public class MyGameManager : MonoBehaviour
                 }
                 break;
             case State.LoseGame:
+                AudioManager.instance.MusicSource.Stop();
                 timeEnd = 0;
                 Time.timeScale = 0f;
                 break;
             case State.WinGame:
+                AudioManager.instance.MusicSource.Stop();
                 timeEnd = 0;
                 Time.timeScale = 0f;
                 break;

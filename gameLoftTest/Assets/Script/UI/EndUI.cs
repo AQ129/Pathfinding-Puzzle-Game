@@ -34,4 +34,9 @@ public class EndUI : MonoBehaviour
     {
         
     }
+
+    public void BtnOnClick()
+    {
+        AudioManager.instance.PlaySFX(AudioManager.instance.ClickSound);
+    }
 }

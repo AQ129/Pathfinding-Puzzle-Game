@@ -16,6 +16,12 @@ public class SelectMapUI : MonoBehaviour
     [SerializeField] private Button map9Btn;
     [SerializeField] private Button map10Btn;
     // Start is called before the first frame update
+
+    private void Start()
+    {
+        //gameObject.SetActive(false);
+    }
+
     void OnEnable()
     {
         if(PlayerPrefs.GetInt("HasMap2") == 0)
@@ -100,6 +106,7 @@ public class SelectMapUI : MonoBehaviour
 
     public void LoadMap1()
     {
+        BtnOnClick();
         PlayerPrefs.SetInt("CurrentMap", 0);
         PlayerPrefs.Save();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
@@ -107,92 +114,76 @@ public class SelectMapUI : MonoBehaviour
 
     public void LoadMap2()
     {
-        if(PlayerPrefs.GetInt("HasMap2") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 1);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
-        
-
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 1);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     public void LoadMap3()
     {
-        if(PlayerPrefs.GetInt("HasMap3") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 2);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 2);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void LoadMap4()
     {
-        if(PlayerPrefs.GetInt("HasMap4") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 3);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 3);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void LoadMap5()
     {
-        if (PlayerPrefs.GetInt("HasMap5") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 4);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 4);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void LoadMap6()
     {
-        if (PlayerPrefs.GetInt("HasMap6") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 5);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 5);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void LoadMap7()
     {
-        if (PlayerPrefs.GetInt("HasMap7") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 6);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 6);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void LoadMap8()
     {
-        if (PlayerPrefs.GetInt("HasMap8") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 7);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 7);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void LoadMap9()
     {
-        if (PlayerPrefs.GetInt("HasMap9") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 8);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
-
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 8);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     public void LoadMap10()
     {
-        if (PlayerPrefs.GetInt("HasMap10") == 1)
-        {
-            PlayerPrefs.SetInt("CurrentMap", 9);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
+        BtnOnClick();
+        PlayerPrefs.SetInt("CurrentMap", 9);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+
+    public void BtnOnClick()
+    {
+        AudioManager.instance.PlaySFX(AudioManager.instance.ClickSound);
     }
 }

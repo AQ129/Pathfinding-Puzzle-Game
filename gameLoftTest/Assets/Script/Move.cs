@@ -23,21 +23,30 @@ public class Move : MonoBehaviour
 
     public void Update()
     {
-        if (!isMoving) 
-        {
+        if (!isMoving)
             lookAt.enabled = true;
-        }
         else
-        {
             lookAt.enabled = false;
-        }
-        if (Input.GetMouseButtonDown(0) && !PlayerManager.Instance.getTriggerLocked() && MyGameManager.Instance.isGamePlaying())
+
+        bool pointerDown = Input.GetMouseButtonDown(0)
+                           || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
+
+        if (pointerDown
+            && !PlayerManager.Instance.getTriggerLocked()
+            && MyGameManager.Instance.isGamePlaying()
+            && !PauseUI.gameIsPaused)
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (Physics.Raycast(ray, out RaycastHit hit,500f, pathMask))
+            Vector3 pointerPos = Input.mousePosition;
+            if (Input.touchCount > 0)
             {
-                if (Mathf.Sqrt((float)Math.Pow((hit.transform.position.x - tempVecToCheck.x), 2)
-                    + (float)Math.Pow((hit.transform.position.z - tempVecToCheck.y), 2))>0.1f)
+                pointerPos = Input.GetTouch(0).position;
+            }
+
+            Ray ray = Camera.main.ScreenPointToRay(pointerPos);
+            if (Physics.Raycast(ray, out RaycastHit hit, 500f, pathMask))
+            {
+                if (Mathf.Sqrt(Mathf.Pow(hit.transform.position.x - tempVecToCheck.x, 2) +
+                               Mathf.Pow(hit.transform.position.z - tempVecToCheck.y, 2)) > 0.1f)
                 {
                     if (coroutine != null)
                     {
@@ -49,6 +58,7 @@ public class Move : MonoBehaviour
             }
         }
     }
+
 
     public void MoveTo(Vector2 endPos)
     {
@@ -82,6 +92,7 @@ public class Move : MonoBehaviour
                 yield return null;
 
             }
+            AudioManager.instance.PlaySFX(AudioManager.instance.Footstep);
             transform.position = endPostPlayer;
         }
         StopMoving();

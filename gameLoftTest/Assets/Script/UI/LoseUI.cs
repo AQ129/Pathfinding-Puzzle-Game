@@ -15,7 +15,8 @@ public class LoseUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if(PlayerPrefs.GetInt("CurrentMap") == 0)
+        AudioManager.instance.PlaySFX(AudioManager.instance.Lose);
+        if (PlayerPrefs.GetInt("CurrentMap") == 0)
         {
             PreBtn.interactable = false;
         }
@@ -60,6 +61,7 @@ public class LoseUI : MonoBehaviour
 
     public void LoadMenuScene()
     {
+        BtnOnClick();
         Time.timeScale = 1f;
         SceneManager.LoadScene(0);
         MyGameManager.Instance.setRePlay();
@@ -67,6 +69,7 @@ public class LoseUI : MonoBehaviour
 
     public void Replay()
     {
+        BtnOnClick();
         Time.timeScale = 1.0f;
         MyGameManager.Instance.setRePlay();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -74,10 +77,16 @@ public class LoseUI : MonoBehaviour
 
     public void PrevMap()
     {
+        BtnOnClick();
         PlayerPrefs.SetInt("CurrentMap", PlayerPrefs.GetInt("CurrentMap")-1);
         PlayerPrefs.Save();
         Time.timeScale = 1.0f;
         MyGameManager.Instance.setRePlay();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void BtnOnClick()
+    {
+        AudioManager.instance.PlaySFX(AudioManager.instance.ClickSound);
     }
 }

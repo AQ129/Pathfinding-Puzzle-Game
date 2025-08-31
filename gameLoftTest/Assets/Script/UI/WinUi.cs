@@ -18,6 +18,7 @@ public class WinUi : MonoBehaviour
     {
         if(PlayerManager.Instance != null)
         {
+            AudioManager.instance.PlaySFX(AudioManager.instance.Win);
             if (PlayerManager.Instance.getPlayerHealth() > 2)
             {
                 bronkenStart[0].gameObject.SetActive(false);
@@ -81,6 +82,7 @@ public class WinUi : MonoBehaviour
 
     public void LoadMenuScene()
     {
+        BtnOnClick();
         Time.timeScale = 1f;
         SceneManager.LoadScene(0);
         MyGameManager.Instance.setRePlay();
@@ -88,6 +90,7 @@ public class WinUi : MonoBehaviour
 
     public void Replay()
     {
+        BtnOnClick();
         Time.timeScale = 1.0f;
         MyGameManager.Instance.setRePlay();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -95,6 +98,7 @@ public class WinUi : MonoBehaviour
 
     public void NextMap()
     {
+        BtnOnClick();
         PlayerPrefs.SetInt("CurrentMap", PlayerPrefs.GetInt("CurrentMap") + 1);
         MyGameManager.Instance.enableMap(PlayerPrefs.GetInt("CurrentMap"));
         PlayerPrefs.Save();
@@ -105,10 +109,15 @@ public class WinUi : MonoBehaviour
 
     public void PrevMap() 
     {
+        BtnOnClick();
         PlayerPrefs.SetInt("CurrentMap", PlayerPrefs.GetInt("CurrentMap")-1);
         PlayerPrefs.Save();
         Time.timeScale = 1.0f;
         MyGameManager.Instance.setRePlay();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void BtnOnClick()
+    {
+        AudioManager.instance.PlaySFX(AudioManager.instance.ClickSound);
     }
 }

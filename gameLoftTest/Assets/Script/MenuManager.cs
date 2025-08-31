@@ -23,6 +23,8 @@ public class MenuManager : MonoBehaviour
         {
             ContinueBtn.interactable = true;
         }
+        AudioManager.instance.MusicSource.clip = AudioManager.instance.MenuBackground;
+        AudioManager.instance.MusicSource.Play();
     }
 
     // Update is called once per frame
@@ -61,6 +63,7 @@ public class MenuManager : MonoBehaviour
 
     public void NewGame() 
     {
+        BtnOnClick();
         ResetPlayerPrefsHasMap();
         ResetPlayerHighScore();
         PlayerPrefs.Save();
@@ -69,6 +72,7 @@ public class MenuManager : MonoBehaviour
 
     public void Continue()
     {
+        BtnOnClick();
         if (!PlayerPrefs.HasKey("CurrentMap"))
         {
             PlayerPrefs.SetInt("CurrentMap", 0);
@@ -79,6 +83,13 @@ public class MenuManager : MonoBehaviour
 
     public void QuitGame()
     {
+        BtnOnClick();
         Application.Quit();
     }
+
+    public void BtnOnClick()
+    {
+        AudioManager.instance.PlaySFX(AudioManager.instance.ClickSound);
+    }
+
 }

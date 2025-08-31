@@ -6,8 +6,8 @@ public class MapLoader : MonoBehaviour
     [SerializeField] private GameObject startPrefab;
     [SerializeField] private GameObject endPrefab;
     [SerializeField] private GameObject pathPrefab;
-    [SerializeField] private GameObject wallPrefab;
-    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private GameObject[] wallPrefab;
+    [SerializeField] private GameObject[] enemyPrefab;
     public Dictionary<Vector3, GameObject> wallDict = new Dictionary<Vector3, GameObject>();
     public static MapLoader Instance { get; private set; }
 
@@ -36,12 +36,12 @@ public class MapLoader : MonoBehaviour
         for(int i = 0; i < MapReader.Instance.levelData.decorations.Length; i++)
         {
             Vector3 tempVector = new Vector3(MapReader.Instance.levelData.decorations[i].pos[0], 0, -MapReader.Instance.levelData.decorations[i].pos[1]);
-            GameObject wall =  Instantiate(wallPrefab, tempVector, Quaternion.identity);
+            GameObject wall = Instantiate(wallPrefab[Random.Range(0, wallPrefab.Length)], tempVector, Quaternion.identity);
             wallDict[tempVector] = wall;
         }
         for(int i = 0; i < MapReader.Instance.levelData.enemies.Length; i++)
         {
-            Instantiate(enemyPrefab, new Vector3(MapReader.Instance.levelData.enemies[i].pos[0], 0, -MapReader.Instance.levelData.enemies[i].pos[1]), Quaternion.identity);
+            Instantiate(enemyPrefab[Random.Range(0,enemyPrefab.Length)], new Vector3(MapReader.Instance.levelData.enemies[i].pos[0], 0, -MapReader.Instance.levelData.enemies[i].pos[1]), Quaternion.identity);
         }
     }
 }
