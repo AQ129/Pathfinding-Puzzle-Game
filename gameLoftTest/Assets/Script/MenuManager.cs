@@ -67,6 +67,7 @@ public class MenuManager : MonoBehaviour
         ResetPlayerPrefsHasMap();
         ResetPlayerHighScore();
         PlayerPrefs.Save();
+        //LevelLoader.Instance.LoadScence(SceneManager.GetActiveScene().buildIndex + 1);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
